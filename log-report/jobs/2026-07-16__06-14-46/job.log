@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__a7950e714582e60bceab25cf53e6a119: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__j9fqxrc__env --project-directory /Users/geoffreyhart/code/handshake/dynamo/demo/log-report/environment -f /private/var/folders/lj/6yyygjfn28b5mx6mldf6_j6r0000gn/T/tmpaoq2m14u/log-report__J9FQxrC__env-docker-compose-resources.json -f /Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/lj/6yyygjfn28b5mx6mldf6_j6r0000gn/T/tmp6d594z5q/docker-compose-mounts.json cp main:/app/report.json jobs/2026-07-16__06-14-46/log-report__J9FQxrC/artifacts/app/report.json. Return code: 1. Stdout:  log-report__j9fqxrc__env-main-1 Copying log-report__j9fqxrc__env-main-1:/app/report.json to jobs/2026-07-16__06-14-46/log-report__J9FQxrC/artifacts/app/report.json
+Error response from daemon: Could not find the file /app/report.json in container 860a5b18a429a49c35bfac0b46a7b48a36230072d3e07b9d92f90857ec73c4ca
+. Stderr: None. 

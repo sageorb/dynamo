@@ -1,0 +1,72 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784204094.2834294,
+            "stop": 1784204094.3017278
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_is_json_file",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004636670000017773,
+                "start": 1784204094.2896922,
+                "stop": 1784204094.2960534,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_is_json_file():\n>       assert OUTPUT_REPORT.exists(), \"report not found\"\nE       AssertionError: report not found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:45: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_has_exact_keys",
+                "status": "failed",
+                "duration": 0.00026854200000059336,
+                "start": 1784204094.296156,
+                "stop": 1784204094.297579,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def report_object() -> dict:\n        \"\"\"Parses /app/report.json once so value-checking tests don't re-read it.\"\"\"\n>       assert OUTPUT_REPORT.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:19: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "duration": 0.00022879100000139374,
+                "start": 1784204094.297673,
+                "stop": 1784204094.298965,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def report_object() -> dict:\n        \"\"\"Parses /app/report.json once so value-checking tests don't re-read it.\"\"\"\n>       assert OUTPUT_REPORT.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:19: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "failed",
+                "duration": 0.00019529199999901437,
+                "start": 1784204094.2990515,
+                "stop": 1784204094.300228,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def report_object() -> dict:\n        \"\"\"Parses /app/report.json once so value-checking tests don't re-read it.\"\"\"\n>       assert OUTPUT_REPORT.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:19: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "failed",
+                "duration": 0.00022274999999893907,
+                "start": 1784204094.3003068,
+                "stop": 1784204094.3015926,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def report_object() -> dict:\n        \"\"\"Parses /app/report.json once so value-checking tests don't re-read it.\"\"\"\n>       assert OUTPUT_REPORT.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:19: AssertionError"
+            }
+        ]
+    }
+}

@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py .EEEE                                           [100%]
+
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_report_has_exact_keys _________________
+file /tests/test_outputs.py, line 49
+  def test_report_has_exact_keys(report):
+E       fixture 'report' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, ctrf_json_metadata, doctest_namespace, expected, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, report_object, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/tests/test_outputs.py:49
+________________ ERROR at setup of test_total_requests_correct _________________
+file /tests/test_outputs.py, line 53
+  def test_total_requests_correct(report, expected):
+E       fixture 'report' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, ctrf_json_metadata, doctest_namespace, expected, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, report_object, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/tests/test_outputs.py:53
+__________________ ERROR at setup of test_unique_ips_correct ___________________
+file /tests/test_outputs.py, line 57
+  def test_unique_ips_correct(report, expected):
+E       fixture 'report' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, ctrf_json_metadata, doctest_namespace, expected, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, report_object, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/tests/test_outputs.py:57
+___________________ ERROR at setup of test_top_path_correct ____________________
+file /tests/test_outputs.py, line 61
+  def test_top_path_correct(report, expected):
+E       fixture 'report' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, ctrf_json_metadata, doctest_namespace, expected, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, report_object, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/tests/test_outputs.py:61
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_is_json_file
+ERROR ../tests/test_outputs.py::test_report_has_exact_keys
+ERROR ../tests/test_outputs.py::test_total_requests_correct
+ERROR ../tests/test_outputs.py::test_unique_ips_correct
+ERROR ../tests/test_outputs.py::test_top_path_correct
+========================= 1 passed, 4 errors in 0.01s ==========================

@@ -1,0 +1,1 @@
+Each test must (1) carry a comment/docstring naming which instruction.md success criterion it verifies, and (2) match instruction.md exactly — one test per criterion, with no missing or extra checks. 

@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py FEEEE                                           [100%]
+
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_report_has_exact_keys _________________
+
+    @pytest.fixture(scope="module")
+    def report_object() -> dict:
+        """Parses /app/report.json once so value-checking tests don't re-read it."""
+>       assert OUTPUT_REPORT.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:19: AssertionError
+________________ ERROR at setup of test_total_requests_correct _________________
+
+    @pytest.fixture(scope="module")
+    def report_object() -> dict:
+        """Parses /app/report.json once so value-checking tests don't re-read it."""
+>       assert OUTPUT_REPORT.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:19: AssertionError
+__________________ ERROR at setup of test_unique_ips_correct ___________________
+
+    @pytest.fixture(scope="module")
+    def report_object() -> dict:
+        """Parses /app/report.json once so value-checking tests don't re-read it."""
+>       assert OUTPUT_REPORT.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:19: AssertionError
+___________________ ERROR at setup of test_top_path_correct ____________________
+
+    @pytest.fixture(scope="module")
+    def report_object() -> dict:
+        """Parses /app/report.json once so value-checking tests don't re-read it."""
+>       assert OUTPUT_REPORT.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:19: AssertionError
+=================================== FAILURES ===================================
+___________________________ test_report_is_json_file ___________________________
+
+    def test_report_is_json_file():
+>       assert OUTPUT_REPORT.exists(), "report not found"
+E       AssertionError: report not found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:45: AssertionError
+=========================== short test summary info ============================
+ERROR ../tests/test_outputs.py::test_report_has_exact_keys - AssertionError: ...
+ERROR ../tests/test_outputs.py::test_total_requests_correct - AssertionError:...
+ERROR ../tests/test_outputs.py::test_unique_ips_correct - AssertionError: no ...
+ERROR ../tests/test_outputs.py::test_top_path_correct - AssertionError: no re...
+FAILED ../tests/test_outputs.py::test_report_is_json_file - AssertionError: r...
+========================= 1 failed, 4 errors in 0.02s ==========================

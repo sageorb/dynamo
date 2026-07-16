@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784204490.907716,
+            "stop": 1784204490.9221673
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_is_json_file",
+                "status": "passed",
+                "duration": 0.0004445830000463502,
+                "start": 1784204490.9136128,
+                "stop": 1784204490.9142075,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_has_exact_keys",
+                "status": "passed",
+                "duration": 0.00035925000003089735,
+                "start": 1784204490.9143047,
+                "stop": 1784204490.9147615,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005385830000363967,
+                "start": 1784204490.9148333,
+                "stop": 1784204490.921026,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "report_object = {'top_path': '/index.html', 'total_requests': 13, 'unique_ips': 3}\nexpected = {'top_path': '/index.html', 'total_requests': 6, 'unique_ips': 3}\n\n    def test_total_requests_correct(report_object, expected):\n>       assert report_object.get(\"total_requests\") == expected[\"total_requests\"], (f\"Incorrect total count\")\nE       AssertionError: Incorrect total count\nE       assert 13 == 6\nE        +  where 13 = <built-in method get of dict object at 0xffffbc526c40>('total_requests')\nE        +    where <built-in method get of dict object at 0xffffbc526c40> = {'top_path': '/index.html', 'total_requests': 13, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:57: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "passed",
+                "duration": 0.00034612400003197763,
+                "start": 1784204490.921118,
+                "stop": 1784204490.9215531,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "passed",
+                "duration": 0.0003164990000072976,
+                "start": 1784204490.9216342,
+                "stop": 1784204490.9220405,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,26 @@
+Skipping image OS validation for hb__a7767d177f9bc3cae1cdd2d6de388e27: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/out.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__kezfc6w__env --project-directory /Users/geoffreyhart/code/handshake/dynamo/demo/log-report/environment -f /private/var/folders/lj/6yyygjfn28b5mx6mldf6_j6r0000gn/T/tmp58y30fiw/log-report__kEZfc6w__env-docker-compose-resources.json -f /Users/geoffreyhart/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/lj/6yyygjfn28b5mx6mldf6_j6r0000gn/T/tmpa4nfwjze/docker-compose-mounts.json cp main:/app/out.json jobs/2026-07-15__20-52-47/log-report__kEZfc6w/artifacts/app/out.json. Return code: 1. Stdout:  log-report__kezfc6w__env-main-1 Copying log-report__kezfc6w__env-main-1:/app/out.json to jobs/2026-07-15__20-52-47/log-report__kEZfc6w/artifacts/app/out.json
+Error response from daemon: Could not find the file /app/out.json in container e9005ffcb2d3f52f9edcf8d72133fef4b2b4fa0ccd689b570e25e20a5ef4049c
+. Stderr: None. 
+Trial log-report__kEZfc6w failed: No reward file found at jobs/2026-07-15__20-52-47/log-report__kEZfc6w/verifier/reward.txt or jobs/2026-07-15__20-52-47/log-report__kEZfc6w/verifier/reward.json
+Exception RewardFileNotFoundError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached

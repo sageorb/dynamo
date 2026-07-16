@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py ..F..                                           [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_total_requests_correct __________________________
+
+report_object = {'top_path': '/index.html', 'total_requests': 13, 'unique_ips': 3}
+expected = {'top_path': '/index.html', 'total_requests': 6, 'unique_ips': 3}
+
+    def test_total_requests_correct(report_object, expected):
+>       assert report_object.get("total_requests") == expected["total_requests"], (f"Incorrect total count")
+E       AssertionError: Incorrect total count
+E       assert 13 == 6
+E        +  where 13 = <built-in method get of dict object at 0xffffbc526c40>('total_requests')
+E        +    where <built-in method get of dict object at 0xffffbc526c40> = {'top_path': '/index.html', 'total_requests': 13, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:57: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_is_json_file
+PASSED ../tests/test_outputs.py::test_report_has_exact_keys
+PASSED ../tests/test_outputs.py::test_unique_ips_correct
+PASSED ../tests/test_outputs.py::test_top_path_correct
+FAILED ../tests/test_outputs.py::test_total_requests_correct - AssertionError...
+========================= 1 failed, 4 passed in 0.01s ==========================
